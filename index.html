@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnel Pezo | Frontend Developer</title>
+<meta name="description" content="Arnel Pezo, Frontend Developer in Sarajevo building high-performance enterprise applications with Angular.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23011627'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='%2382aaff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="titlebar">
+  <button id="toggle-sidebar" class="bar-btn" aria-controls="sidebar" aria-expanded="true">Files</button>
+  <button id="open-palette" class="search">Go to file <kbd>Ctrl K</kbd></button>
+  <div class="bar-end">
+    <button id="toggle-theme" class="bar-btn">Light theme</button>
+    <a class="bar-btn primary" href="arnel_pezo_cv.pdf" download>Download PDF</a>
+  </div>
+</header>
+
+<div class="workbench">
+  <nav id="sidebar" class="sidebar" aria-label="Files">
+    <p class="root">arnel-pezo</p>
+    <div id="tree"></div>
+  </nav>
+  <div id="scrim" class="scrim"></div>
+
+  <div class="main">
+    <div class="crumbs"><nav aria-label="Breadcrumb"><ol id="crumbs"></ol></nav><button id="toggle-preview" class="bar-btn" hidden>View source</button></div>
+    <main id="editor" class="editor" tabindex="0" aria-label="File contents">
+      <noscript><p class="empty">This page needs JavaScript. You can read the <a href="arnel_pezo_cv.pdf">PDF version of the CV</a> instead.</p></noscript>
+    </main>
+    <section id="terminal" class="terminal" aria-label="Terminal" hidden>
+      <div class="term-head"><span>Terminal</span><button id="close-terminal" class="bar-btn">Close</button></div>
+      <div id="term-body" class="term-body">
+        <div id="term-out" role="log"></div>
+        <form id="term-form"><label for="term-in">~ ><@> </label><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer class="status">
+  <button id="toggle-terminal" aria-controls="terminal" aria-expanded="false">Terminal</button>
+  <span class="loc">Sarajevo, Bosnia and Herzegovina</span>
+  <span class="grow"></span>
+  <span id="st-line"></span><span id="st-lang"></span>
+</footer>
+
+<dialog id="palette" aria-label="Go to file">
+  <input id="pal-in" placeholder="Search files and their contents" aria-label="Search files and their contents" autocomplete="off" spellcheck="false">
+  <div id="pal-list"></div>
+</dialog>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
